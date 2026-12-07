@@ -13,6 +13,10 @@ vim.keymap.set("", "M", "J")
 
 vim.keymap.set("", "<C-b>", "<C-v>", { desc = "Enter Visual Block Mode" })
 
+-- Ctrl-J/K act as Ctrl-N/P in every mode.
+vim.keymap.set({ "", "i", "c" }, "<C-j>", "<C-n>")
+vim.keymap.set({ "", "i", "c" }, "<C-k>", "<C-p>")
+
 -- Shift-Tab jumps backward in a snippet, otherwise unindents. Extends the
 -- default <S-Tab> mapping, which falls back to a literal (useless) Shift-Tab.
 vim.keymap.set("i", "<S-Tab>", function()
@@ -94,6 +98,9 @@ vim.pack.add({
 require("blink.cmp").setup({
 	keymap = {
 		preset = "super-tab",
+		-- With no blink menu open, "fallback" runs the global <C-j>/<C-k> maps above.
+		["<C-j>"] = { "select_next", "fallback" },
+		["<C-k>"] = { "select_prev", "fallback" },
 		["<Tab>"] = {
 			-- Default super-tab behavior: accept the menu / jump in a snippet.
 			function(cmp)
@@ -113,6 +120,13 @@ require("blink.cmp").setup({
 			end,
 			-- Nothing matched (only whitespace before cursor) -> indent.
 			"fallback",
+		},
+	},
+	cmdline = {
+		keymap = {
+			preset = "cmdline",
+			["<C-j>"] = { "select_next", "fallback" },
+			["<C-k>"] = { "select_prev", "fallback" },
 		},
 	},
 })
