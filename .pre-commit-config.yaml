@@ -1,0 +1,11 @@
+# My personal repos use `local`/`system` hooks: they run the formatters on PATH,
+# the same ones conform.nvim runs, and I keep those at the latest version. So if
+# a commit reformats code nobody touched, suspect a formatter update first.
+repos:
+  - repo: local
+    hooks:
+      - id: stylua
+        name: stylua
+        entry: stylua
+        language: system
+        types: [lua]
