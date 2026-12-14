@@ -35,6 +35,9 @@ vim.keymap.set("", "<C-Z>", "<NOP>")
 -- Use Ctrl-C or <Esc> to cancel the window command and stay in normal mode.
 vim.keymap.set("t", "<C-W>", "<C-\\><C-N><C-W>", { remap = true })
 
+-- Open parent directory
+vim.keymap.set("n", "-", "<Plug>(nvim-dir-up)", { desc = "Open parent directory" })
+
 -- LSP hover
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
@@ -84,10 +87,8 @@ vim.pack.add({
 	"https://github.com/mfussenegger/nvim-lint",
 	"https://github.com/nvim-lualine/lualine.nvim",
 	"https://github.com/nvim-mini/mini.diff",
-	"https://github.com/nvim-mini/mini.icons",
 	"https://github.com/romus204/tree-sitter-manager.nvim",
 	"https://github.com/stevearc/conform.nvim",
-	"https://github.com/stevearc/oil.nvim",
 })
 
 -- blink.cmp
@@ -218,16 +219,6 @@ vim.lsp.enable("pyright")
 -- mini.diff
 require("mini.diff").setup()
 
--- mini.icons
-require("mini.icons").setup()
-
--- oil.nvim
-require("oil").setup({
-	columns = { "icon" },
-})
-
-vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory in oil" })
-
 -- treesitter
 require("tree-sitter-manager").setup({
 	ensure_installed = {
@@ -290,16 +281,6 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 			vim.api.nvim_set_hl(0, "DiagnosticInfo", { fg = c.base0C, bg = c.base01 })
 			vim.api.nvim_set_hl(0, "DiagnosticHint", { fg = c.base0E, bg = c.base01 })
 			vim.api.nvim_set_hl(0, "DiagnosticOk", { fg = c.base0B, bg = c.base01 })
-			-- mini.icons
-			vim.api.nvim_set_hl(0, "MiniIconsRed", { fg = c.base08 })
-			vim.api.nvim_set_hl(0, "MiniIconsOrange", { fg = c.base09 })
-			vim.api.nvim_set_hl(0, "MiniIconsYellow", { fg = c.base0A })
-			vim.api.nvim_set_hl(0, "MiniIconsGreen", { fg = c.base0B })
-			vim.api.nvim_set_hl(0, "MiniIconsCyan", { fg = c.base0C })
-			vim.api.nvim_set_hl(0, "MiniIconsAzure", { fg = c.base0D })
-			vim.api.nvim_set_hl(0, "MiniIconsBlue", { fg = c.base0D })
-			vim.api.nvim_set_hl(0, "MiniIconsPurple", { fg = c.base0E })
-			vim.api.nvim_set_hl(0, "MiniIconsGrey", { fg = c.base04 })
 			-- treesitter markdown highlights
 			local function set_markdown_highlights(name, color)
 				vim.api.nvim_set_hl(0, name .. ".markdown", color)
